@@ -1,0 +1,179 @@
+//ката 1
+function hasTwoCubeSums(n) {
+	const pairs = [];
+    const max = Math.floor(Math.cbrt(n)) + 1;
+    
+    for (let a = 1; a < max; a++) {
+        for (let b = a + 1; b < max; b++) {
+            const sum = a ** 3 + b ** 3;
+            if (sum === n) {
+                pairs.push([a, b]);
+            }
+        }
+    }
+    
+    if (pairs.length >= 2) {
+        const allNumbers = pairs.flat();
+        const uniqueNumbers = new Set(allNumbers);
+        
+        return uniqueNumbers.size === allNumbers.length;
+    }
+    
+    return false;
+}
+
+//ката 2
+function whatCentury(year)
+{
+  let c = Math.ceil(year / 100);
+  let end = c % 10;
+  let lastTwo = c % 100;
+  
+  if (lastTwo === 11 || lastTwo === 12 || lastTwo === 13) {
+    return c + "th";
+  }
+  
+  if (end === 1) return c + "st";
+  if (end === 2) return c + "nd";
+  if (end === 3) return c + "rd";
+  
+  return c + "th";
+
+}
+
+//ката 3
+function findMissing(arr) {
+    const n = arr.length;
+    const totalDiff = arr[n - 1] - arr[0];
+    const expectedStep = totalDiff / n;
+    
+    for (let i = 0; i < n - 1; i++) {
+        const currentDiff = arr[i + 1] - arr[i];
+        if (currentDiff !== expectedStep) {
+            return arr[i] + expectedStep;
+        }
+    }
+    
+    return arr[0];
+}
+
+//ката 4
+function primeFactors(n) {
+    let result = "";
+    let temp = n;
+    
+    let count = 0;
+    while (temp % 2 === 0) {
+        temp /= 2;
+        count++;
+    }
+    if (count > 0) {
+        result += count === 1 ? "(2)" : `(2**${count})`;
+    }
+    for (let i = 3; i <= Math.sqrt(temp); i += 2) {
+        count = 0;
+        while (temp % i === 0) {
+            temp /= i;
+            count++;
+        }
+        if (count > 0) {
+            result += count === 1 ? `(${i})` : `(${i}**${count})`;
+        }
+    }
+    if (temp > 1) {
+        result += `(${temp})`;
+    }
+    
+    return result;
+}
+
+//ката 5
+function toWeirdCase(str) {
+    let result = '';
+    let isEven = true;
+    
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === ' ') {
+            result += ' ';
+            isEven = true;
+        } else {
+            result += isEven ? str[i].toUpperCase() : str[i].toLowerCase();
+            isEven = !isEven;
+        }
+    }
+    
+    return result;
+}
+
+//ката 6
+function wave(str) {
+    const result = [];
+    
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === ' ') continue;
+        
+        const waveStr = str.slice(0, i) + 
+                       str[i].toUpperCase() + 
+                       str.slice(i + 1);
+        
+        result.push(waveStr);
+    }
+    
+    return result;
+}
+
+//ката 7
+function expandedForm(num) {
+    const numStr = num.toString();
+    const parts = [];
+    
+    for (let i = 0; i < numStr.length; i++) {
+        const digit = numStr[i];
+        if (digit !== '0') {
+            const placeValue = digit + '0'.repeat(numStr.length - i - 1);
+            parts.push(placeValue);
+        }
+    }
+    
+    return parts.join(' + ');
+}
+
+// ката 8
+function solution(str) {
+    const result = [];
+    
+    for (let i = 0; i < str.length; i += 2) {
+        const pair = str.slice(i, i + 2);
+        result.push(pair.length === 2 ? pair : pair + '_');
+    }
+    
+    return result;
+}
+
+//ката 9
+function domainName(url){
+  url = url.replace("https://", '');
+  url = url.replace("http://", '');
+  url = url.replace("www.", '');
+  return url.split('.')[0];
+}
+
+//ката 10
+function isCircleSorted( arr ) {
+    if (arr.length <= 1) return true;
+    
+    let countDecreases = 0;
+    
+    for (let i = 0; i < arr.length; i++) {
+        const current = arr[i];
+        const next = arr[(i + 1) % arr.length];
+        
+        if (current > next) {
+            countDecreases++;
+        }
+        if (countDecreases > 1) {
+            return false;
+        }
+    }
+    return countDecreases <= 1;
+}
